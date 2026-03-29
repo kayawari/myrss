@@ -1,0 +1,19 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/rails
+      - bundle_cache:/usr/local/bundle
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      DATABASE_URL: "postgres://postgres:postgres@host.docker.internal:54322/postgres"
+      TEST_DATABASE_URL: "postgres://postgres:postgres@host.docker.internal:54322/myrss_test"
+      RAILS_ENV: development
+
+volumes:
+  bundle_cache:

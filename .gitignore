@@ -1,69 +1,67 @@
 *.rbc
 capybara-*.html
 .rspec
-/db/*.sqlite3
-/db/*.sqlite3-journal
-/db/*.sqlite3-[0-9]*
-/public/system
-/coverage/
-/spec/tmp
 *.orig
 rerun.txt
 pickle-email-*.html
 
 # Ignore all logfiles and tempfiles.
-/log/*
-/tmp/*
-!/log/.keep
-!/tmp/.keep
+/myrss/log/*
+/myrss/tmp/*
+!/myrss/log/.keep
+!/myrss/tmp/.keep
+
+# Ignore pidfiles, but keep the directory.
+/myrss/tmp/pids/*
+!/myrss/tmp/pids/
+!/myrss/tmp/pids/.keep
+
+# Ignore bundler config.
+/myrss/.bundle
+/myrss/vendor/bundle
+
+# Ignore all environment files.
+/myrss/.env*
+
+# Ignore key files for decrypting credentials and more.
+/myrss/config/*.key
+
+# Ignore precompiled assets
+/myrss/public/assets
+
+# Ignore node_modules and package-lock (Supabase)
+/myrss/node_modules
+/myrss/package-lock.json
+
+# Ignore database files
+/myrss/db/*.sqlite3
+/myrss/db/*.sqlite3-journal
+/myrss/db/*.sqlite3-[0-9]*
+
+/myrss/public/system
+/myrss/coverage/
+/myrss/spec/tmp
 
 # TODO Comment out this rule if you are OK with secrets being uploaded to the repo
-config/initializers/secret_token.rb
-config/master.key
-
-# Only include if you have production secrets in this file, which is no longer a Rails default
-# config/secrets.yml
-
-# dotenv, dotenv-rails
-# TODO Comment out these rules if environment variables can be committed
-.env
-.env*.local
-
-## Environment normalization:
-/.bundle
-/vendor/bundle
-
-# these should all be checked in to normalize the environment:
-# Gemfile.lock, .ruby-version, .ruby-gemset
+/myrss/config/initializers/secret_token.rb
+/myrss/config/master.key
 
 # unless supporting rvm < 1.11.0 or doing something fancy, ignore this:
 .rvmrc
 
-# if using bower-rails ignore default bower_components path bower.json files
-/vendor/assets/bower_components
-*.bowerrc
-bower.json
-
-# Ignore pow environment settings
-.powenv
-
 # Ignore Byebug command history file.
 .byebug_history
 
-# Ignore node_modules
-node_modules/
-
 # Ignore precompiled javascript packs
-/public/packs
-/public/packs-test
-/public/assets
+/myrss/public/packs
+/myrss/public/packs-test
 
 # Ignore yarn files
-/yarn-error.log
+yarn-error.log
 yarn-debug.log*
 .yarn-integrity
 
 # Ignore uploaded files in development
-/storage/*
-!/storage/.keep
-/public/uploads
+/myrss/storage/*
+!/myrss/storage/.keep
+/myrss/public/uploads

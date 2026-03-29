@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -e
+
+cd "$(dirname "$0")/.."
+
+echo "Starting Supabase..."
+npx supabase start
+
+# Create test database if it doesn't exist
+echo "Ensuring test database exists..."
+bin/setup_test_db
+
+echo "Starting Rails app..."
+docker compose up web

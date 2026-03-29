@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Create the test database on the local Supabase PostgreSQL instance.
+# Run this once after `npx supabase start`.
+
+set -e
+
+DB_HOST="${DB_HOST:-127.0.0.1}"
+DB_PORT="${DB_PORT:-54322}"
+DB_USER="${DB_USER:-postgres}"
+
+echo "Creating myrss_test database on ${DB_HOST}:${DB_PORT}..."
+psql "postgres://${DB_USER}:postgres@${DB_HOST}:${DB_PORT}/postgres" \
+  -c "SELECT 1 FROM pg_database WHERE datname = 'myrss_test'" | grep -q 1 \
+  || psql "postgres://${DB_USER}:postgres@${DB_HOST}:${DB_PORT}/postgres" \
+    -c "CREATE DATABASE myrss_test;"
+
+echo "Done."
