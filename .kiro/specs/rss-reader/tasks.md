@@ -26,8 +26,8 @@ Ruby on Rails 8.x + Supabase CLI ローカル (PostgreSQL 17) + Hotwire (Turbo +
     - `spec/rails_helper.rb` に FactoryBot の設定を追加
     - _Requirements: テスト戦略_
 
-- [ ] 2. データベースマイグレーションと RLS 設定
-  - [ ] 2.1 Supabase マイグレーションファイルの作成
+- [x] 2. データベースマイグレーションと RLS 設定
+  - [x] 2.1 Supabase マイグレーションファイルの作成
     - `npx supabase migration new create_tables` で Supabase マイグレーションファイルを生成（`supabase/migrations/` 配下）
     - `users` テーブル: provider, uid, ユニーク制約 (provider, uid)
     - `rss_sites` テーブル: user_id, title, url, description, etag, last_modified, error_count, last_error_at, last_fetched_at, ユニーク制約 (user_id, url)
@@ -39,7 +39,7 @@ Ruby on Rails 8.x + Supabase CLI ローカル (PostgreSQL 17) + Hotwire (Turbo +
     - Rails 側の `db/schema.rb` は `npx supabase db reset` 後に `rails db:schema:dump` で生成
     - _Requirements: 2.1, 3.1, 4.1, 5.1, データモデル_
 
-  - [ ] 2.2 Row Level Security (RLS) ポリシーの設定
+  - [x] 2.2 Row Level Security (RLS) ポリシーの設定
     - `npx supabase migration new enable_rls` で RLS 用マイグレーションファイルを生成
     - 全テーブル（rss_sites, articles, categories, categorizations）に RLS を有効化
     - 各テーブルに `app.current_user_id` ベースの RLS ポリシーを作成
