@@ -89,11 +89,11 @@ Ruby on Rails 8.x + Supabase CLI ローカル (PostgreSQL 17) + Hotwire (Turbo +
     - ランダムなレコードセットに対して全ページを順次取得し、(a) 各ページ内の降順維持、(b) ページ間の重複なし、(c) 全レコードの完全性を検証
     - **Validates: Requirements 3.1, 3.6, 4.2, 6.3**
 
-- [ ] 4. チェックポイント - モデル層の検証
+- [x] 4. チェックポイント - モデル層の検証
   - 全テストが通ることを確認し、ユーザーに質問があれば確認する。
 
-- [ ] 5. セキュリティサービスの実装
-  - [ ] 5.1 UrlValidator サービスの実装
+- [x] 5. セキュリティサービスの実装
+  - [x] 5.1 UrlValidator サービスの実装
     - `app/services/url_validator.rb` を作成
     - URL形式の検証（URI.parse）、スキーム検証（http/https のみ）
     - DNS解決してプライベートIPアドレス（127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, ::1, fc00::/7）を拒否
@@ -101,7 +101,7 @@ Ruby on Rails 8.x + Supabase CLI ローカル (PostgreSQL 17) + Hotwire (Turbo +
     - `InvalidSchemeError`, `PrivateAddressError` カスタム例外を定義
     - _Requirements: 2.5, 2.6_
 
-  - [ ]* 5.2 Property 5 のプロパティテスト: プライベートIPアドレスへのリクエスト拒否
+  - [x] 5.2 Property 5 のプロパティテスト: プライベートIPアドレスへのリクエスト拒否
     - **Property 5: プライベートIPアドレスへのリクエスト拒否（SSRF防止）**
     - プライベートIPアドレスに解決されるURLに対して UrlValidator がエラーを返すことを検証
     - **Validates: Requirements 2.6**
