@@ -48,43 +48,43 @@ Ruby on Rails 8.x + Supabase CLI ローカル (PostgreSQL 17) + Hotwire (Turbo +
     - Supabase Studio（http://localhost:54323）で RLS ポリシーが正しく設定されていることを確認
     - _Requirements: 設計方針（IDOR防止 + RLS）_
 
-- [ ] 3. モデル層の実装
-  - [ ] 3.1 User モデルの実装
+- [x] 3. モデル層の実装
+  - [x] 3.1 User モデルの実装
     - `provider`, `uid` のバリデーション（presence）
     - `has_many :rss_sites`, `has_many :articles`, `has_many :categories` のアソシエーション
     - `find_or_create_from_auth(auth)` クラスメソッド（OmniAuth auth hash からユーザーを検索または作成）
     - _Requirements: 1.3, 1.4_
 
-  - [ ] 3.2 Property 1 のプロパティテスト: Google認証によるユーザー作成の冪等性
+  - [x] 3.2 Property 1 のプロパティテスト: Google認証によるユーザー作成の冪等性
     - **Property 1: Google認証によるユーザー作成の冪等性**
     - 同一の (provider, uid) で `find_or_create_from_auth` を複数回呼び出し、ユーザーレコード数が常に1であることを検証
     - **Validates: Requirements 1.3, 1.4**
 
-  - [ ] 3.3 RssSite モデルの実装
+  - [x] 3.3 RssSite モデルの実装
     - `belongs_to :user`, `has_many :articles, dependent: :nullify` のアソシエーション
     - `has_many :categorizations, dependent: :destroy`, `has_many :categories, through: :categorizations`
     - `url` のバリデーション（presence, uniqueness scoped to user_id）
     - _Requirements: 2.1, 2.4, 2.7, 4.4_
 
-  - [ ] 3.4 Article モデルの実装
+  - [x] 3.4 Article モデルの実装
     - `belongs_to :rss_site, optional: true`, `belongs_to :user` のアソシエーション
     - `title`, `url`, `published_at` のバリデーション（presence）
     - `url` のユニーク制約（scoped to user_id）
     - _Requirements: 3.1, 3.2_
 
-  - [ ] 3.5 Category モデルと Categorization モデルの実装
+  - [x] 3.5 Category モデルと Categorization モデルの実装
     - Category: `belongs_to :user`, `has_many :categorizations, dependent: :destroy`, `has_many :rss_sites, through: :categorizations`
     - Category: `name` のバリデーション（presence, uniqueness scoped to user_id）
     - Categorization: `belongs_to :rss_site`, `belongs_to :category`
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-  - [ ] 3.6 CursorPageable concern の実装
+  - [x] 3.6 CursorPageable concern の実装
     - `app/models/concerns/cursor_pageable.rb` に `cursor_paginate(cursor:, limit: 20)` メソッドを実装
     - カーソルは `published_at` + `id` の複合キーで降順ソート
     - Article モデルと RssSite モデルに include
     - _Requirements: 3.6, 4.2_
 
-  - [ ] 3.7 Property 7 のプロパティテスト: カーソルベースページングの正確性
+  - [x] 3.7 Property 7 のプロパティテスト: カーソルベースページングの正確性
     - **Property 7: カーソルベースページングの正確性**
     - ランダムなレコードセットに対して全ページを順次取得し、(a) 各ページ内の降順維持、(b) ページ間の重複なし、(c) 全レコードの完全性を検証
     - **Validates: Requirements 3.1, 3.6, 4.2, 6.3**
