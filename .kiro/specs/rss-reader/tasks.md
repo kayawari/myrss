@@ -55,7 +55,7 @@ Ruby on Rails 8.x + Supabase CLI ローカル (PostgreSQL 17) + Hotwire (Turbo +
     - `find_or_create_from_auth(auth)` クラスメソッド（OmniAuth auth hash からユーザーを検索または作成）
     - _Requirements: 1.3, 1.4_
 
-  - [ ]* 3.2 Property 1 のプロパティテスト: Google認証によるユーザー作成の冪等性
+  - [ ] 3.2 Property 1 のプロパティテスト: Google認証によるユーザー作成の冪等性
     - **Property 1: Google認証によるユーザー作成の冪等性**
     - 同一の (provider, uid) で `find_or_create_from_auth` を複数回呼び出し、ユーザーレコード数が常に1であることを検証
     - **Validates: Requirements 1.3, 1.4**
@@ -84,7 +84,7 @@ Ruby on Rails 8.x + Supabase CLI ローカル (PostgreSQL 17) + Hotwire (Turbo +
     - Article モデルと RssSite モデルに include
     - _Requirements: 3.6, 4.2_
 
-  - [ ]* 3.7 Property 7 のプロパティテスト: カーソルベースページングの正確性
+  - [ ] 3.7 Property 7 のプロパティテスト: カーソルベースページングの正確性
     - **Property 7: カーソルベースページングの正確性**
     - ランダムなレコードセットに対して全ページを順次取得し、(a) 各ページ内の降順維持、(b) ページ間の重複なし、(c) 全レコードの完全性を検証
     - **Validates: Requirements 3.1, 3.6, 4.2, 6.3**

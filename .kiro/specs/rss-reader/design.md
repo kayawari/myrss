@@ -835,7 +835,7 @@ end
 ### テストフレームワーク
 
 - **ユニットテスト**: RSpec
-- **プロパティベーステスト**: RSpec + `rspec-property` gem（または `propcheck` gem）
+- **プロパティベーステスト**: RSpec + `rantly` gem
 - **システムテスト**: RSpec + Capybara（必要に応じて）
 
 ### テストの二重アプローチ
