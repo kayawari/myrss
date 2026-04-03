@@ -178,8 +178,8 @@ Ruby on Rails 8.x + Supabase CLI ローカル (PostgreSQL 17) + Hotwire (Turbo +
     - `app/views/sessions/new.html.erb` に Google ログインボタンを配置
     - _Requirements: 1.1_
 
-- [ ] 9. RSSサイト管理機能の実装
-  - [ ] 9.1 RssSitesController の実装
+- [x] 9. RSSサイト管理機能の実装
+  - [x] 9.1 RssSitesController の実装
     - `app/controllers/rss_sites_controller.rb` を作成: index, new, create, destroy アクション
     - `create`: `params.expect(rss_site: [:url, category_ids: []])` でパラメータ取得
     - `create`: UrlValidator → FeedParser → RssSite.create（メタ情報のみ保存）
@@ -202,15 +202,15 @@ Ruby on Rails 8.x + Supabase CLI ローカル (PostgreSQL 17) + Hotwire (Turbo +
     - RSSサイト削除後に関連記事が残存し、rss_site_id が null になることを検証
     - **Validates: Requirements 4.4**
 
-  - [ ] 9.5 RSSサイト管理ビューの作成
+  - [x] 9.5 RSSサイト管理ビューの作成
     - `app/views/rss_sites/index.html.erb`: サイト一覧（タイトル、URL、カテゴリ、登録日時、削除ボタン、エラー状態表示）
     - `app/views/rss_sites/_rss_site.html.erb`: サイトパーシャル
     - `app/views/rss_sites/new.html.erb`: 登録フォーム（URL入力、カテゴリ選択）
     - 削除時の確認ダイアログ（Turbo の `data-turbo-confirm`）
     - _Requirements: 4.1, 4.3, 2.1, 2.3_
 
-- [ ] 10. カテゴリ管理機能の実装
-  - [ ] 10.1 CategoriesController の実装
+- [x] 10. カテゴリ管理機能の実装
+  - [x] 10.1 CategoriesController の実装
     - `app/controllers/categories_controller.rb` を作成: index, create, destroy アクション
     - `create`: `params.expect(category: [:name])` でパラメータ取得
     - `destroy`: 中間テーブルのみ削除、RSSサイトは保持（`dependent: :destroy` on categorizations）
@@ -222,11 +222,11 @@ Ruby on Rails 8.x + Supabase CLI ローカル (PostgreSQL 17) + Hotwire (Turbo +
     - カテゴリ削除後にRSSサイトが残存し、中間テーブルのレコードのみ削除されることを検証
     - **Validates: Requirements 5.5**
 
-  - [ ] 10.3 カテゴリ管理ビューの作成
+  - [x] 10.3 カテゴリ管理ビューの作成
     - `app/views/categories/index.html.erb`: カテゴリ一覧（名前、所属RSSサイト数、削除ボタン）+ 新規作成フォーム
     - _Requirements: 5.1, 5.2_
 
-- [ ] 11. チェックポイント - コントローラー・ビューの検証
+- [x] 11. チェックポイント - コントローラー・ビューの検証
   - 全テストが通ることを確認し、ユーザーに質問があれば確認する。
 
 - [ ] 12. 記事一覧・リアルタイム更新・無限スクロールの実装

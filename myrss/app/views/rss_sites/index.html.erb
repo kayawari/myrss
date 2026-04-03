@@ -1,0 +1,31 @@
+<h1>RSSサイト管理</h1>
+
+<p><%= link_to "新規登録", new_rss_site_path %></p>
+
+<% if @rss_sites.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>タイトル</th>
+        <th>URL</th>
+        <th>カテゴリ</th>
+        <th>登録日時</th>
+        <th>状態</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <%= render partial: "rss_site", collection: @rss_sites %>
+    </tbody>
+  </table>
+
+  <% if @rss_sites.size == 20 %>
+    <%
+      last = @rss_sites.last
+      next_cursor = RssSite.encode_cursor(last) if last
+    %>
+    <p><%= link_to "さらに読み込む", rss_sites_path(cursor: next_cursor) %></p>
+  <% end %>
+<% else %>
+  <p>登録されたRSSサイトはありません。</p>
+<% end %>

@@ -1,0 +1,46 @@
+<h1>カテゴリ管理</h1>
+
+<%= form_with(model: @category, url: categories_path) do |f| %>
+  <% if @category.errors.any? %>
+    <div role="alert">
+      <ul>
+        <% @category.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name, "カテゴリ名" %>
+    <%= f.text_field :name, placeholder: "カテゴリ名を入力", required: true, size: 30 %>
+    <%= f.submit "作成" %>
+  </div>
+<% end %>
+
+<% if @categories.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>カテゴリ名</th>
+        <th>RSSサイト数</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @categories.each do |category| %>
+        <tr id="<%= dom_id(category) %>">
+          <td><%= category.name %></td>
+          <td><%= category.rss_sites_count %></td>
+          <td>
+            <%= button_to "削除", category_path(category), method: :delete,
+                data: { turbo_confirm: "「#{category.name}」を削除しますか？RSSサイトは保持されます。" },
+                form: { style: "display:inline" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>カテゴリはまだありません。</p>
+<% end %>

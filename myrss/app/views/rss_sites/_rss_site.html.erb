@@ -1,0 +1,26 @@
+<tr id="<%= dom_id(rss_site) %>">
+  <td><%= rss_site.title %></td>
+  <td><%= rss_site.url %></td>
+  <td>
+    <% if rss_site.categories.any? %>
+      <%= rss_site.categories.map(&:name).join(", ") %>
+    <% else %>
+      —
+    <% end %>
+  </td>
+  <td><%= l(rss_site.created_at, format: :short) %></td>
+  <td>
+    <% if rss_site.error_count.to_i > FeedSyncService::MAX_ERROR_COUNT %>
+      <span title="連続エラー: <%= rss_site.error_count %>回">⚠ エラー停止中</span>
+    <% elsif rss_site.error_count.to_i > 0 %>
+      <span title="連続エラー: <%= rss_site.error_count %>回">⚠ <%= rss_site.error_count %>回</span>
+    <% else %>
+      正常
+    <% end %>
+  </td>
+  <td>
+    <%= button_to "削除", rss_site_path(rss_site), method: :delete,
+        data: { turbo_confirm: "「#{rss_site.title}」を削除しますか？記事は保持されます。" },
+        form: { style: "display:inline" } %>
+  </td>
+</tr>

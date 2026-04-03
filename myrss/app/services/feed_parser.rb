@@ -39,18 +39,20 @@ class FeedParser
     end
 
     def build_connection(uri, resolved_ip)
-      base_url = if resolved_ip
-        # Connect directly to the resolved IP (DNS Rebinding prevention)
+      base_url = if resolved_ip && uri.scheme == "http"
+        # Connect directly to the resolved IP for HTTP (DNS Rebinding prevention)
         "#{uri.scheme}://#{resolved_ip}:#{uri.port}"
       else
+        # For HTTPS, use the original hostname to ensure proper SNI/certificate verification
+        # DNS Rebinding risk is mitigated by UrlValidator's pre-check
         "#{uri.scheme}://#{uri.host}:#{uri.port}"
       end
 
       Faraday.new(url: base_url) do |f|
         f.options.timeout = 10
         f.options.open_timeout = 5
-        # Set Host header to original hostname when using resolved IP
-        f.headers["Host"] = uri.host if resolved_ip
+        # Set Host header to original hostname when using resolved IP (HTTP only)
+        f.headers["Host"] = uri.host if resolved_ip && uri.scheme == "http"
         f.adapter Faraday.default_adapter
       end
     end

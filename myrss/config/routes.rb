@@ -15,6 +15,12 @@ Rails.application.routes.draw do
   get "auth/failure", to: "sessions#failure"
   delete "logout", to: "sessions#destroy", as: :logout
 
+  resources :rss_sites, only: [ :index, :new, :create, :destroy ]
+  resources :categories, only: [ :index, :create, :destroy ]
+
+  # Temporary root route (will be changed to articles#index in task 14.2)
+  root "rss_sites#index"
+
   # Defines the root path route ("/")
   # root "posts#index"
 end
