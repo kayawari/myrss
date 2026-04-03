@@ -154,27 +154,27 @@ Ruby on Rails 8.x + Supabase CLI ローカル (PostgreSQL 17) + Hotwire (Turbo +
 - [x] 7. チェックポイント - サービス層の検証
   - 全テストが通ることを確認し、ユーザーに質問があれば確認する。
 
-- [ ] 8. 認証機能の実装（Google OAuth 2.0）
-  - [ ] 8.1 OmniAuth の設定と SessionsController の実装
+- [x] 8. 認証機能の実装（Google OAuth 2.0）
+  - [x] 8.1 OmniAuth の設定と SessionsController の実装
     - `config/initializers/omniauth.rb` に Google OAuth 2.0 の設定を追加
     - `app/controllers/sessions_controller.rb` を作成: new, create, destroy, failure アクション
     - `create` アクション: OmniAuth auth hash から `User.find_or_create_from_auth` を呼び出し、`reset_session` 後にセッション設定
     - ルーティング: `/login`, `/auth/google_oauth2/callback`, `/logout`, `/auth/failure`
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6_
 
-  - [ ] 8.2 ApplicationController の認証フィルターと RLS コンテキスト設定
+  - [x] 8.2 ApplicationController の認証フィルターと RLS コンテキスト設定
     - `require_login` before_action で未ログインユーザーをリダイレクト
     - `current_user` ヘルパーメソッド
     - `set_rls_context` around_action で `SET LOCAL app.current_user_id` を実行
     - `protect_from_forgery with: :exception` を設定
     - _Requirements: 1.7, 設計方針（IDOR防止 + RLS）_
 
-  - [ ]* 8.3 Property 2 のプロパティテスト: 未認証ユーザーのアクセス拒否
+  - [x] 8.3 Property 2 のプロパティテスト: 未認証ユーザーのアクセス拒否
     - **Property 2: 未認証ユーザーのアクセス拒否**
     - 保護されたページのURLに未ログイン状態でアクセスした場合、ログインページにリダイレクトされることを検証
     - **Validates: Requirements 1.7**
 
-  - [ ] 8.4 ログインページビューの作成
+  - [x] 8.4 ログインページビューの作成
     - `app/views/sessions/new.html.erb` に Google ログインボタンを配置
     - _Requirements: 1.1_
 

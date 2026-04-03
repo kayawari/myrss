@@ -1,0 +1,12 @@
+<div style="display: flex; justify-content: center; align-items: center; min-height: 60vh;">
+  <div style="text-align: center;">
+    <h1>MyRSS</h1>
+    <p>RSSリーダーにログインしてください</p>
+
+    <% if flash[:alert] %>
+      <p style="color: red;"><%= flash[:alert] %></p>
+    <% end %>
+
+    <%= button_to "Googleでログイン", "/auth/google_oauth2", method: :post, data: { turbo: false } %>
+  </div>
+</div>
