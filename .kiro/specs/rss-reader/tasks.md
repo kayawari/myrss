@@ -111,8 +111,8 @@ Ruby on Rails 8.x + Supabase CLI ローカル (PostgreSQL 17) + Hotwire (Turbo +
     - 無効な形式の文字列（空文字、スキームなし等）に対してバリデーションが失敗することを検証
     - **Validates: Requirements 2.4**
 
-- [ ] 6. フィード解析・同期サービスの実装
-  - [ ] 6.1 FeedParser サービスの実装
+- [x] 6. フィード解析・同期サービスの実装
+  - [x] 6.1 FeedParser サービスの実装
     - `app/services/feed_parser.rb` を作成
     - Faraday で HTTP GET（タイムアウト: 読み取り10秒、接続5秒）
     - `resolved_ip` 指定時はそのIPに直接接続（Host ヘッダーは元のホスト名）
@@ -122,17 +122,17 @@ Ruby on Rails 8.x + Supabase CLI ローカル (PostgreSQL 17) + Hotwire (Turbo +
     - `FetchError`, `ParseError` カスタム例外を定義
     - _Requirements: 6.1, 6.2, 6.3, 2.8_
 
-  - [ ]* 6.2 Property 11 のプロパティテスト: フィードパースの正確性
+  - [x] 6.2 Property 11 のプロパティテスト: フィードパースの正確性
     - **Property 11: フィードパースの正確性**
     - 有効な RSS 2.0 / Atom フィードXMLに対して、パース結果の各記事が必須フィールドを持つことを検証
     - **Validates: Requirements 6.1, 6.2**
 
-  - [ ]* 6.3 Property 13 のプロパティテスト: 条件付きリクエストによる304処理
+  - [x] 6.3 Property 13 のプロパティテスト: 条件付きリクエストによる304処理
     - **Property 13: 条件付きリクエストによる304処理**
     - 304 Not Modified 時に記事追加なし・etag/last_modified 不変であることを検証
     - **Validates: 設計方針（外部サーバー負荷軽減）**
 
-  - [ ] 6.4 FeedSyncService サービスの実装
+  - [x] 6.4 FeedSyncService サービスの実装
     - `app/services/feed_sync_service.rb` を作成
     - `sync_all(user)`: RLS コンテキスト設定、error_count > MAX_ERROR_COUNT のサイトをスキップ
     - `sync(rss_site)`: UrlValidator → FeedParser → Article.upsert_all、成功時に error_count リセット、失敗時にインクリメント
@@ -140,18 +140,18 @@ Ruby on Rails 8.x + Supabase CLI ローカル (PostgreSQL 17) + Hotwire (Turbo +
     - 新着記事がある場合、Turbo Streams でブロードキャスト
     - _Requirements: 3.1, 3.5_
 
-  - [ ]* 6.5 Property 14 のプロパティテスト: バックオフ機構によるフェッチ自動停止
+  - [x] 6.5 Property 14 のプロパティテスト: バックオフ機構によるフェッチ自動停止
     - **Property 14: バックオフ機構によるフェッチ自動停止**
     - error_count が MAX_ERROR_COUNT を超えたサイトのフェッチがスキップされることを検証
     - **Validates: 設計方針（バックオフ機構）**
 
-  - [ ] 6.6 FeedSyncJob の実装
+  - [x] 6.6 FeedSyncJob の実装
     - `app/jobs/feed_sync_job.rb` を作成
     - `perform(user_id)`: User を検索し、FeedSyncService.sync_all を呼び出す
     - Solid Queue で非同期実行
     - _Requirements: 3.1_
 
-- [ ] 7. チェックポイント - サービス層の検証
+- [x] 7. チェックポイント - サービス層の検証
   - 全テストが通ることを確認し、ユーザーに質問があれば確認する。
 
 - [ ] 8. 認証機能の実装（Google OAuth 2.0）
