@@ -1,29 +1,48 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   <head>
-    <title><%= content_for(:title) || "Myrss" %></title>
+    <title><%= content_for(:title) || "MyRSS" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Myrss">
+    <meta name="application-name" content="MyRSS">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <%= yield %>
+    <% if current_user %>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <div class="nav-inner">
+          <span class="nav-brand">MyRSS</span>
+          <ul class="nav-links">
+            <li><%= link_to "記事一覧", articles_path, class: current_page?(articles_path) || current_page?(root_path) ? "active" : nil %></li>
+            <li><%= link_to "RSSサイト管理", rss_sites_path, class: current_page?(rss_sites_path) ? "active" : nil %></li>
+            <li><%= link_to "カテゴリ管理", categories_path, class: current_page?(categories_path) ? "active" : nil %></li>
+          </ul>
+          <%= button_to "ログアウト", logout_path, method: :delete, class: "nav-logout" %>
+        </div>
+      </nav>
+    <% end %>
+
+    <main class="container">
+      <% if flash[:notice] %>
+        <p class="flash-notice" role="status"><%= flash[:notice] %></p>
+      <% end %>
+      <% if flash[:alert] %>
+        <p class="flash-alert" role="alert"><%= flash[:alert] %></p>
+      <% end %>
+
+      <%= yield %>
+    </main>
   </body>
 </html>

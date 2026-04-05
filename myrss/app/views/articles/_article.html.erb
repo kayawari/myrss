@@ -4,9 +4,5 @@
   </div>
   <div class="article-meta">
     <span><%= article.rss_site_name || "—" %></span>
-    <span><%= l(article.published_at, format: :short) if article.published_at %></span>
   </div>
-  <% if article.summary.present? %>
-    <div class="article-summary"><%= truncate(article.summary, length: 200) %></div>
-  <% end %>
 </div>

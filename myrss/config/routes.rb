@@ -1,13 +1,6 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
-
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  # Health check
   get "up" => "rails/health#show", as: :rails_health_check
-
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Authentication
   get "login", to: "sessions#new", as: :login
@@ -15,13 +8,10 @@ Rails.application.routes.draw do
   get "auth/failure", to: "sessions#failure"
   delete "logout", to: "sessions#destroy", as: :logout
 
+  # Resources
   resources :articles, only: [ :index ]
   resources :rss_sites, only: [ :index, :new, :create, :destroy ]
   resources :categories, only: [ :index, :create, :destroy ]
 
-  # Temporary root route (will be changed to articles#index in task 14.2)
-  root "rss_sites#index"
-
-  # Defines the root path route ("/")
-  # root "posts#index"
+  root "articles#index"
 end
