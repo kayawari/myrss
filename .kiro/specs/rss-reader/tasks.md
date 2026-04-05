@@ -229,27 +229,27 @@ Ruby on Rails 8.x + Supabase CLI ローカル (PostgreSQL 17) + Hotwire (Turbo +
 - [x] 11. チェックポイント - コントローラー・ビューの検証
   - 全テストが通ることを確認し、ユーザーに質問があれば確認する。
 
-- [ ] 12. 記事一覧・リアルタイム更新・無限スクロールの実装
-  - [ ] 12.1 ArticlesController の実装
+- [x] 12. 記事一覧・リアルタイム更新・無限スクロールの実装
+  - [x] 12.1 ArticlesController の実装
     - `app/controllers/articles_controller.rb` を作成: index アクション
     - 通常リクエスト: `current_user.articles.cursor_paginate(cursor:, limit: 20)` で記事取得 + `FeedSyncJob.perform_later(current_user.id)`
     - Turbo Frame リクエスト: 追加記事のパーシャルのみ返却（ジョブキックなし）
     - カテゴリフィルタリング: `category_id` パラメータで絞り込み
     - _Requirements: 3.1, 3.3, 3.6, 3.7_
 
-  - [ ] 12.2 ActionCable の設定と ArticlesChannel の実装
+  - [x] 12.2 ActionCable の設定と ArticlesChannel の実装
     - `app/channels/application_cable/connection.rb`: セッション認証で未認証 WebSocket 接続を拒否
     - `app/channels/articles_channel.rb`: `articles:user_#{current_user.id}` ストリームを購読
     - Solid Cable アダプターの設定確認
     - _Requirements: 3.5_
 
-  - [ ] 12.3 記事一覧ビューと Turbo Streams の実装
+  - [x] 12.3 記事一覧ビューと Turbo Streams の実装
     - `app/views/articles/index.html.erb`: 記事一覧（Turbo Frame でラップ）、カテゴリフィルタ
     - `app/views/articles/_article.html.erb`: 記事パーシャル（タイトル、公開日時、配信元、概要、元URLリンク `target="_blank"`）
     - FeedSyncService からの Turbo Streams ブロードキャスト受信で新着記事をリアルタイム追加
     - _Requirements: 3.1, 3.2, 3.4, 3.5_
 
-  - [ ] 12.4 InfiniteScrollController (Stimulus) の実装
+  - [x] 12.4 InfiniteScrollController (Stimulus) の実装
     - `app/javascript/controllers/infinite_scroll_controller.js` を作成
     - IntersectionObserver で sentinel 要素を監視
     - 表示領域に入ったら次ページ URL に Turbo Frame リクエストを送信

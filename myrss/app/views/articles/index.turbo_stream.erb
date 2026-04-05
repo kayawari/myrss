@@ -1,0 +1,19 @@
+<% @articles.each do |article| %>
+  <%= turbo_stream.append "articles" do %>
+    <%= render partial: "articles/article", locals: { article: article } %>
+  <% end %>
+<% end %>
+
+<%= turbo_stream.replace "scroll-sentinel" do %>
+  <% if @has_more && @next_cursor %>
+    <div id="scroll-sentinel"
+         data-controller="infinite-scroll"
+         data-infinite-scroll-url-value="<%= articles_path(cursor: @next_cursor, category_id: @selected_category_id, format: :turbo_stream) %>">
+      <p>読み込み中...</p>
+    </div>
+  <% else %>
+    <div id="scroll-sentinel">
+      <p>すべての記事を表示しました。</p>
+    </div>
+  <% end %>
+<% end %>

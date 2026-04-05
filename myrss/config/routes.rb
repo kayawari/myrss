@@ -15,6 +15,7 @@ Rails.application.routes.draw do
   get "auth/failure", to: "sessions#failure"
   delete "logout", to: "sessions#destroy", as: :logout
 
+  resources :articles, only: [ :index ]
   resources :rss_sites, only: [ :index, :new, :create, :destroy ]
   resources :categories, only: [ :index, :create, :destroy ]
 

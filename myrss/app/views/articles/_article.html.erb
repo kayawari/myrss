@@ -1,0 +1,12 @@
+<div id="<%= dom_id(article) %>" class="article-row">
+  <div class="article-title">
+    <%= link_to article.title, article.url, target: "_blank", rel: "noopener noreferrer" %>
+  </div>
+  <div class="article-meta">
+    <span><%= article.rss_site_name || "—" %></span>
+    <span><%= l(article.published_at, format: :short) if article.published_at %></span>
+  </div>
+  <% if article.summary.present? %>
+    <div class="article-summary"><%= truncate(article.summary, length: 200) %></div>
+  <% end %>
+</div>
