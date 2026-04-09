@@ -274,7 +274,7 @@ Ruby on Rails 8.x + Supabase CLI ローカル (PostgreSQL 17) + Hotwire (Turbo +
     - `root` を `articles#index` に設定
     - _Requirements: 3.1_
 
-- [ ] 15. 最終チェックポイント - 全体統合の検証
+- [x] 15. 最終チェックポイント - 全体統合の検証
   - 全テストが通ることを確認し、ユーザーに質問があれば確認する。
 
 ## Notes
