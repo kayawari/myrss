@@ -26,7 +26,10 @@ class ArticlesController < ApplicationController
     respond_to do |format|
       format.turbo_stream # pagination via infinite scroll
       format.html do
+        // フィードの更新
         FeedSyncJob.perform_later(current_user.id)
+        // 古い記事の削除
+        ArticleCleanupJob.perform_later(current_user.id)
       end
     end
   end
