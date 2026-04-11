@@ -1,4 +1,4 @@
-.claude 
+.claude
 
 *.rbc
 capybara-*.html
@@ -8,45 +8,45 @@ rerun.txt
 pickle-email-*.html
 
 # Ignore all logfiles and tempfiles.
-/myrss/log/*
-/myrss/tmp/*
-!/myrss/log/.keep
-!/myrss/tmp/.keep
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
 
 # Ignore pidfiles, but keep the directory.
-/myrss/tmp/pids/*
-!/myrss/tmp/pids/
-!/myrss/tmp/pids/.keep
+/tmp/pids/*
+!/tmp/pids/
+!/tmp/pids/.keep
 
 # Ignore bundler config.
-/myrss/.bundle
-/myrss/vendor/bundle
+/.bundle
+/vendor/bundle
 
 # Ignore all environment files.
-/myrss/.env*
+/.env*
 
 # Ignore key files for decrypting credentials and more.
-/myrss/config/*.key
+/config/*.key
 
 # Ignore precompiled assets
-/myrss/public/assets
+/public/assets
 
 # Ignore node_modules and package-lock (Supabase)
-/myrss/node_modules
-/myrss/package-lock.json
+/node_modules
+/package-lock.json
 
 # Ignore database files
-/myrss/db/*.sqlite3
-/myrss/db/*.sqlite3-journal
-/myrss/db/*.sqlite3-[0-9]*
+/db/*.sqlite3
+/db/*.sqlite3-journal
+/db/*.sqlite3-[0-9]*
 
-/myrss/public/system
-/myrss/coverage/
-/myrss/spec/tmp
+/public/system
+/coverage/
+/spec/tmp
 
 # TODO Comment out this rule if you are OK with secrets being uploaded to the repo
-/myrss/config/initializers/secret_token.rb
-/myrss/config/master.key
+/config/initializers/secret_token.rb
+/config/master.key
 
 # unless supporting rvm < 1.11.0 or doing something fancy, ignore this:
 .rvmrc
@@ -55,8 +55,8 @@ pickle-email-*.html
 .byebug_history
 
 # Ignore precompiled javascript packs
-/myrss/public/packs
-/myrss/public/packs-test
+/public/packs
+/public/packs-test
 
 # Ignore yarn files
 yarn-error.log
@@ -64,9 +64,9 @@ yarn-debug.log*
 .yarn-integrity
 
 # Ignore uploaded files in development
-/myrss/storage/*
-!/myrss/storage/.keep
-/myrss/public/uploads
+/storage/*
+!/storage/.keep
+/public/uploads
 
 # docs
 docs/

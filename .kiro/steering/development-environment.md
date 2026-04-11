@@ -6,7 +6,7 @@ inclusion: auto
 
 ## 技術スタック
 
-- Ruby on Rails 8.x（myrss/ ディレクトリ）
+- Ruby on Rails 8.x（リポジトリルート）
 - Supabase CLI ローカル（PostgreSQL 17, ポート 54322）
 - Docker Compose（Rails アプリのみ）
 
@@ -60,7 +60,7 @@ docker exec supabase_db_myrss pg_dump --schema-only --no-privileges --no-owner -
 - マイグレーション適用: `npx supabase db reset`
 - スキーマダンプ: 上記「structure.sql の再生成」を参照
 - テスト DB 構築: `RAILS_ENV=test bundle exec rails db:schema:load`
-- テスト実行: `bundle exec rspec`（myrss/ 内で実行）
+- テスト実行: `bundle exec rspec`
 
 ## Docker 内の Rails から Supabase DB への接続
 
