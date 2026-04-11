@@ -3,6 +3,7 @@ services:
     name: myrss
     runtime: ruby
     plan: starter
+    rootDir: myrss
     buildCommand: './bin/render-build.sh'
     preDeployCommand: 'bundle exec rails db:migrate'
     startCommand: 'bundle exec rails server'
