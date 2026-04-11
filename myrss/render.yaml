@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: myrss
+    runtime: ruby
+    plan: starter
+    buildCommand: './bin/render-build.sh'
+    preDeployCommand: 'bundle exec rails db:migrate'
+    startCommand: 'bundle exec rails server'
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: RAILS_MASTER_KEY
+        sync: false
+      - key: RAILS_ENV
+        value: production
+      - key: RAILS_LOG_TO_STDOUT
+        value: "true"
+      - key: WEB_CONCURRENCY
+        value: 2
+      - key: RAILS_MAX_THREADS
+        value: 3
+      - key: SOLID_QUEUE_IN_PUMA
+        value: "true"
