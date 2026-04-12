@@ -25,6 +25,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `bin/rails db:prepare` — Create/load/migrate database
 - `bin/rails db:migrate` — Run pending migrations
 
+Schema format is `db/structure.sql` (not `schema.rb`). See **Schema Management** section for details.
+
 ## Architecture
 
 MyRSS is a personal RSS reader built with Rails 8.1, Hotwire, and PostgreSQL with Row-Level Security (RLS). All user data is isolated at the database level.

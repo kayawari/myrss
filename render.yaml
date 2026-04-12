@@ -20,4 +20,20 @@ services:
       - key: RAILS_MAX_THREADS
         value: 3
       - key: SOLID_QUEUE_IN_PUMA
+        value: "false"
+
+  - type: worker
+    name: myrss-worker
+    runtime: ruby
+    plan: starter
+    buildCommand: './bin/render-build.sh'
+    startCommand: 'bundle exec rails solid_queue:start'
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: RAILS_MASTER_KEY
+        sync: false
+      - key: RAILS_ENV
+        value: production
+      - key: RAILS_LOG_TO_STDOUT
         value: "true"
