@@ -4,7 +4,7 @@ services:
     runtime: ruby
     plan: starter
     buildCommand: './bin/render-build.sh'
-    preDeployCommand: 'bundle exec rails db:migrate'
+    preDeployCommand: 'bundle exec rails db:prepare'
     startCommand: 'bundle exec rails server'
     envVars:
       - key: DATABASE_URL
